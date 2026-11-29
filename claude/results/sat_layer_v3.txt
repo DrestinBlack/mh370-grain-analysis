@@ -1,0 +1,49 @@
+residual pictures: 235
+pairs (g, g+32) with both pictures in holds and the airliner tracked: 134
+patches searched: 5077; with a clear match (peak > 6 sd above the map): 1965
+clear matches whose vertical offset is within 3 px of the airliner's vertical move: 1046
+clear matches whose vertical offset is within 3 px of 0 (frame-fixed):            7
+
+  g  ->  g+32 | patch(x,y) | peak  z    | match dx  dy | airliner dx  dy
+ 239 -> 271   |  320   40  | 1.00  13.8 |  +241  +455     |  +667.1  +11.3
+ 149 -> 181   |  320  260  | 0.92  12.9 |  +569  +215     |  +535.7 +201.2
+ 241 -> 273   |  560  460  | 0.74  12.8 |   -62    +9     |  +658.5   +8.9
+ 201 -> 233   |  320  460  | 0.94  12.6 |   +52   +22     |  -196.1 +121.2
+ 202 -> 234   |  480  460  | 0.92  12.5 |  -101   +16     |  -195.7 +119.1
+ 229 -> 261   |  560  460  | 0.90  12.3 |    +1   +35     |  +671.8  +25.1
+ 223 -> 255   |  480  460  | 1.00  12.0 |   +72   +34     |  +609.3  +92.8
+ 233 -> 265   |  560  460  | 0.90  12.0 |   -24   +37     |  +668.8  +19.3
+ 224 -> 256   |  560  460  | 0.88  11.7 |    -1   +35     |  +636.4  +29.4
+ 239 -> 271   |  720  460  | 0.93  11.7 |  -178   +39     |  +667.1  +11.3
+ 231 -> 263   |  400  460  | 0.86  11.5 |   -15    +8     |  +671.2  +22.3
+ 224 -> 256   |  400  460  | 0.86  11.2 |   -13    +8     |  +636.4  +29.4
+ 233 -> 265   |  480  460  | 0.97  11.2 |   +56   +37     |  +668.8  +19.3
+ 200 -> 232   |  160  460  | 0.70  11.2 |  +187   +26     |  -196.1 +123.3
+ 225 -> 257   |  400  460  | 0.86  11.1 |   -13    +7     |  +648.3  +28.3
+ 233 -> 265   |  400  460  | 0.83  11.0 |   -16    +7     |  +668.8  +19.3
+ 226 -> 258   |  400  460  | 0.86  11.0 |   -13    +8     |  +660.7  +28.3
+  88 -> 120   |  960  260  | 0.78  10.9 |   +86   -73     |   +13.6  -68.7
+ 223 -> 255   |  400  460  | 0.85  10.9 |   -13    +8     |  +609.3  +92.8
+ 222 -> 254   |  400  460  | 0.85  10.9 |   -13    +8     |  +587.8  +87.4
+  45 ->  77   |  880  460  | 0.81  10.9 |   -78   -10     |  +158.3   -6.2
+  90 -> 122   |  800  260  | 0.81  10.9 |  +100   -73     |   +26.8  -70.1
+  88 -> 120   | 1040  460  | 0.78  10.9 |   -71   -73     |   +13.6  -68.7
+ 232 -> 264   |  400  460  | 0.84  10.8 |   -15    +8     |  +668.8  +20.7
+ 229 -> 261   |  400  460  | 0.81  10.8 |   -14    +7     |  +671.8  +25.1
+
+=== robustness ===
+pictures 0-203 (where Mick's model holds), patch >= 0 px from airliner: 1762 clear matches; vertical = airliner move: 1013; vertical = 0: 3; of the airliner ones, sideways within 0.15 strip of a whole strip: 975 of 1013
+pictures 0-203 (where Mick's model holds), patch >= 300 px from airliner: 1061 clear matches; vertical = airliner move: 494; vertical = 0: 2; of the airliner ones, sideways within 0.15 strip of a whole strip: 466 of 494
+pictures 0-203 (where Mick's model holds), patch >= 500 px from airliner: 438 clear matches; vertical = airliner move: 155; vertical = 0: 0; of the airliner ones, sideways within 0.15 strip of a whole strip: 139 of 155
+pictures 204+ (where he says the strips change), patch >= 0 px from airliner: 203 clear matches; vertical = airliner move: 33; vertical = 0: 4; of the airliner ones, sideways within 0.15 strip of a whole strip: 15 of 33
+pictures 204+ (where he says the strips change), patch >= 300 px from airliner: 117 clear matches; vertical = airliner move: 15; vertical = 0: 2; of the airliner ones, sideways within 0.15 strip of a whole strip: 4 of 15
+pictures 204+ (where he says the strips change), patch >= 500 px from airliner: 60 clear matches; vertical = airliner move: 7; vertical = 0: 0; of the airliner ones, sideways within 0.15 strip of a whole strip: 1 of 7
+
+=== background-shift null ===
+pairs with a reliable background measurement: 37
+pairs whose background moved > 4 px: 1 of 134 [30]
+pictures 0-203, clear matches where plane and background move differ vertically by > 8 px: 220
+   vertical offset = plane's move: 123    = background's move: 0    = neither: 97
+   same, patch edge 300+ px from airliner: plane 47, background 0, neither 59
+pairs with background measured still (<2 px), clear matches: 166; = plane's move: 110; = 0: 0; neither: 56
+  same, patch edge 300+ px from airliner: 78; = plane: 46; = 0: 0

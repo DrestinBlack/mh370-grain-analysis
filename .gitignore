@@ -1,0 +1,7 @@
+# Large caches the scripts recreate; videos come from Mick West's repository
+*.mp4
+*.y
+*.cb
+*.res
+*.gray
+__pycache__/

@@ -1,0 +1,80 @@
+===== step1_selftest =====
+selftest passed; raw noise mean 0.0010, sd 0.9998
+===== step1_crosscheck =====
+frame index    0, Random Seed  0, rows 679-718: 2400 tiles, largest difference 6.52e-06
+frame index   36, Random Seed  0, rows 855-894: 2400 tiles, largest difference 3.68e-06
+frame index 1030, Random Seed  0, rows 31-70: 2400 tiles, largest difference 1.13e-05
+frame index    1, Random Seed  7, rows 129-168: 2400 tiles, largest difference 1.17e-05
+frame index 1938, Random Seed 51, rows 740-779: 2400 tiles, largest difference 1.58e-05
+12000 tiles; 0 differ by more than 0.001; largest difference 1.58e-05
+PASS
+===== step1_render =====
+Test A: seed-7 frame k against all seed-0 frames 0-47 (green channel)
+  seed 7 frame  0: best match seed-0 frame  7 (NCC 1.000); predicted  7
+  seed 7 frame  1: best match seed-0 frame  6 (NCC 1.000); predicted  6
+  seed 7 frame  2: best match seed-0 frame  5 (NCC 1.000); predicted  5
+  seed 7 frame  3: best match seed-0 frame  4 (NCC 1.000); predicted  4
+  seed 7 frame  4: best match seed-0 frame  3 (NCC 1.000); predicted  3
+  seed 7 frame  5: best match seed-0 frame  2 (NCC 1.000); predicted  2
+  seed 7 frame  6: best match seed-0 frame  1 (NCC 1.000); predicted  1
+  seed 7 frame  7: best match seed-0 frame  0 (NCC 1.000); predicted  0
+  seed 7 frame  8: best match seed-0 frame 15 (NCC 1.000); predicted 15
+  seed 7 frame  9: best match seed-0 frame 14 (NCC 1.000); predicted 14
+  seed 7 frame 10: best match seed-0 frame 13 (NCC 1.000); predicted 13
+  seed 7 frame 11: best match seed-0 frame 12 (NCC 1.000); predicted 12
+  seed 7 frame 12: best match seed-0 frame 11 (NCC 1.000); predicted 11
+  seed 7 frame 13: best match seed-0 frame 10 (NCC 1.000); predicted 10
+  seed 7 frame 14: best match seed-0 frame  9 (NCC 1.000); predicted  9
+  seed 7 frame 15: best match seed-0 frame  8 (NCC 1.000); predicted  8
+  16 of 16 frames match the prediction k XOR 7
+Test B: generator + one linear filter fitted on frame 0
+  fit on frame 0, channel R: NCC 0.963
+  fit on frame 0, channel G: NCC 0.977
+  fit on frame 0, channel B: NCC 0.953
+  held-out frame  1: NCC R 0.964 G 0.977 B 0.951 | control (frame index + 1): -0.007 0.026 0.032
+  held-out frame  7: NCC R 0.963 G 0.977 B 0.950 | control (frame index + 1): 0.003 -0.016 -0.016
+  held-out frame 31: NCC R 0.963 G 0.976 B 0.951 | control (frame index + 1): -0.008 -0.016 -0.015
+  held-out frame 32: NCC R 0.963 G 0.977 B 0.952 | control (frame index + 1): -0.033 -0.005 -0.023
+  held-out frame 33: NCC R 0.964 G 0.977 B 0.951 | control (frame index + 1): -0.008 0.028 0.031
+  held-out frame 47: NCC R 0.962 G 0.977 B 0.949 | control (frame index + 1): -0.012 0.007 -0.007
+Test C: not run (it needs your own render with Animation Speed 0.25: --speed FILE)
+PASS: Test A 16 of 16; Test B lowest held-out NCC 0.949, largest control 0.033
+===== drone-search =====
+input drone.mp4: SHA-256 matches the drone video (YouTube copy, 1280x720, 3,282 frames)
+  offsets up to 255 of 2047 done
+  offsets up to 511 of 2047 done
+  offsets up to 767 of 2047 done
+  offsets up to 1023 of 2047 done
+  offsets up to 1279 of 2047 done
+  offsets up to 1535 of 2047 done
+  offsets up to 1791 of 2047 done
+frame 994, 2048 offsets: median NCC 0.016, sd 0.005
+  offset   36: NCC 0.123 (shift -1, +0)
+  offset 1841: NCC 0.031 (shift +1, +1)
+  offset 1510: NCC 0.030 (shift -1, +1)
+  offset 1506: NCC 0.030 (shift +0, -1)
+  offset  431: NCC 0.029 (shift +0, +1)
+===== paste_check =====
+input drone.mp4: SHA-256 matches the drone video (YouTube copy, 1280x720, 3,282 frames)
+frame 1083 against each prediction, by distance from the airliner outline (luma px); airliner body left out
+  zone        pixels     own 1119  pasted 1168  pasted 1167  pasted 1169  pasted 1232
+     0-40      17678        0.007        0.024       -0.050       -0.005       -0.001
+    40-80      18297        0.018        0.151        0.025        0.014        0.017
+    80-110     15443        0.037        0.222        0.016        0.004       -0.006
+   110-150     22184        0.227        0.100       -0.023       -0.044       -0.025
+   150-250     42280        0.321        0.035        0.000       -0.005       -0.011
+   250-2000    21307        0.322       -0.023       -0.021       -0.028       -0.005
+control, frame 1084 (no paste): own index 1120 and frame 1132's grain carried the same way
+     0-40      17678        0.017        0.028
+    40-80      18297        0.149        0.013
+    80-110     15443        0.230        0.031
+   110-150     22184        0.336       -0.018
+   150-250     42280        0.368        0.004
+   250-2000    21307        0.245       -0.002
+frame 1132 (the source) against its own grain, index 1168, by distance from its own airliner
+     0-40      19774        0.012
+    40-80      21395        0.122
+    80-110     15414        0.206
+   110-150     19266        0.366
+   150-250     40185        0.366
+   250-2000    15152        0.319

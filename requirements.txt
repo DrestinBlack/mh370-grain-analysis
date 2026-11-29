@@ -1,0 +1,5 @@
+# Versions used for the recorded Claude results (FFmpeg 6.1.1 also needed, on PATH)
+numpy==2.5.3
+opencv-python-headless==5.0.0.93
+# ChatGPT's code also uses pandas (3.0.5 here; it recorded with NumPy 2.3.5, OpenCV 5.1.0.95, FFmpeg 7.1.5)
+pandas==3.0.5

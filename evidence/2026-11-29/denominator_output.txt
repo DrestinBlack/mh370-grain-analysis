@@ -1,0 +1,1 @@
+strips 8-51 (44); rows 2684; eligible (predicted partner inside crop) 2588; 1677/2588 = 64.8%

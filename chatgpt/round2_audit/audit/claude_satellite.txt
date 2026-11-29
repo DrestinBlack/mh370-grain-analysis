@@ -1,0 +1,52 @@
+residual pictures: 241
+pairs (g, g+32) with both pictures in holds and the airliner tracked: 142
+patches searched: 5374; with a clear match (peak > 6 sd above the map): 2024
+clear matches whose vertical offset is within 3 px of the airliner's vertical move: 1043
+clear matches whose vertical offset is within 3 px of 0 (frame-fixed):            7
+
+  g  ->  g+32 | patch(x,y) | peak  z    | match dx  dy | airliner dx  dy
+ 239 -> 271   |  160  260  | 1.00  13.6 |  +395  +238     |  +667.1  +11.3
+ 241 -> 273   |  560  460  | 0.75  13.4 |   -60    +9     |  +658.5   +8.9
+ 229 -> 261   |  560  460  | 0.96  13.2 |    +0   +35     |  +671.8  +25.1
+ 149 -> 181   |  320  260  | 0.92  12.9 |  +569  +215     |  +535.7 +201.2
+ 201 -> 233   |  320  460  | 0.94  12.6 |   +52   +22     |  -196.1 +121.2
+ 202 -> 234   |  480  460  | 0.92  12.5 |  -101   +16     |  -195.7 +119.1
+ 231 -> 263   |  400  460  | 0.86  11.5 |   -15    +8     |  +671.2  +22.3
+ 200 -> 232   |  160  460  | 0.71  11.2 |  +187   +26     |  -196.1 +123.3
+ 224 -> 256   |  400  460  | 0.86  11.2 |   -13    +8     |  +636.4  +29.4
+ 225 -> 257   |  400  460  | 0.86  11.1 |   -13    +7     |  +648.3  +28.3
+ 233 -> 265   |  400  460  | 0.83  11.0 |   -16    +7     |  +668.8  +19.3
+ 226 -> 258   |  400  460  | 0.86  11.0 |   -13    +8     |  +660.7  +28.3
+ 223 -> 255   |  400  460  | 0.85  10.9 |   -13    +8     |  +609.3  +92.8
+  88 -> 120   |  960  260  | 0.77  10.9 |   +86   -73     |   +13.6  -68.7
+ 222 -> 254   |  400  460  | 0.85  10.9 |   -13    +8     |  +587.8  +87.4
+  45 ->  77   |  880  460  | 0.80  10.9 |   -78   -10     |  +158.3   -6.2
+  90 -> 122   |  800  260  | 0.81  10.9 |  +100   -73     |   +26.8  -70.1
+ 232 -> 264   |  400  460  | 0.84  10.9 |   -15    +8     |  +668.8  +20.7
+  88 -> 120   | 1040  460  | 0.77  10.8 |   -71   -73     |   +13.6  -68.7
+ 229 -> 261   |  400  460  | 0.81  10.8 |   -14    +7     |  +671.8  +25.1
+ 228 -> 260   |  400  460  | 0.82  10.8 |   -14    +8     |  +671.3  +26.1
+ 235 -> 267   |  400  460  | 0.83  10.8 |   -17    +7     |  +670.6  +16.9
+  15 ->  47   |  960   40  | 0.81  10.7 |  -337  +275     |  -257.1 +274.7
+ 133 -> 165   |  320  460  | 0.83  10.7 |   +65  -105     |   -13.7 -105.2
+  45 ->  77   |  640  460  | 0.77  10.7 |  +396    -9     |  +158.3   -6.2
+
+=== robustness ===
+pictures 0-203 (where Mick's model holds), patch >= 0 px from airliner: 1812 clear matches; vertical = airliner move: 1010; vertical = 0: 3; of the airliner ones, sideways within 0.15 strip of a whole strip: 972 of 1010
+pictures 0-203 (where Mick's model holds), patch >= 300 px from airliner: 1093 clear matches; vertical = airliner move: 497; vertical = 0: 2; of the airliner ones, sideways within 0.15 strip of a whole strip: 469 of 497
+pictures 0-203 (where Mick's model holds), patch >= 500 px from airliner: 453 clear matches; vertical = airliner move: 155; vertical = 0: 0; of the airliner ones, sideways within 0.15 strip of a whole strip: 139 of 155
+pictures 204+ (where he says the strips change), patch >= 0 px from airliner: 212 clear matches; vertical = airliner move: 33; vertical = 0: 4; of the airliner ones, sideways within 0.15 strip of a whole strip: 15 of 33
+pictures 204+ (where he says the strips change), patch >= 300 px from airliner: 122 clear matches; vertical = airliner move: 15; vertical = 0: 2; of the airliner ones, sideways within 0.15 strip of a whole strip: 4 of 15
+pictures 204+ (where he says the strips change), patch >= 500 px from airliner: 65 clear matches; vertical = airliner move: 7; vertical = 0: 0; of the airliner ones, sideways within 0.15 strip of a whole strip: 1 of 7
+
+=== background-shift null ===
+Traceback (most recent call last):
+  File "[REDACTED_WORKSPACE]/upload/sat_layer.py", line 107, in <module>
+    raw = decode([4 * g for g in need])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[REDACTED_WORKSPACE]/upload/sat_layer.py", line 28, in decode
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vf", "select=" + sel, "-fps_mode", "passthrough",
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[REDACTED_RUNTIME]/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ffmpeg', '-v', 'error', '-i', 'MH370-Noise-Generator-main/videos/satellite_2d.mp4', '-vf', 'select=eq(n\\,44)+eq(n\\,48)+eq(n\\,52)+eq(n\\,56)+eq(n\\,60)+eq(n\\,64)+eq(n\\,68)+eq(n\\,72)+eq(n\\,76)+eq(n\\,108)+eq(n\\,112)+eq(n\\,116)+eq(n\\,120)+eq(n\\,124)+eq(n\\,128)+eq(n\\,132)+eq(n\\,152)+eq(n\\,156)+eq(n\\,160)+eq(n\\,164)+eq(n\\,168)+eq(n\\,172)+eq(n\\,176)+eq(n\\,180)+eq(n\\,184)+eq(n\\,188)+eq(n\\,192)+eq(n\\,196)+eq(n\\,200)+eq(n\\,204)+eq(n\\,236)+eq(n\\,240)+eq(n\\,244)+eq(n\\,248)+eq(n\\,252)+eq(n\\,256)+eq(n\\,260)+eq(n\\,264)+eq(n\\,268)+eq(n\\,280)+eq(n\\,284)+eq(n\\,288)+eq(n\\,292)+eq(n\\,296)+eq(n\\,300)+eq(n\\,304)+eq(n\\,308)+eq(n\\,312)+eq(n\\,316)+eq(n\\,320)+eq(n\\,324)+eq(n\\,328)+eq(n\\,332)+eq(n\\,336)+eq(n\\,340)+eq(n\\,344)+eq(n\\,348)+eq(n\\,352)+eq(n\\,356)+eq(n\\,360)+eq(n\\,364)+eq(n\\,368)+eq(n\\,372)+eq(n\\,376)+eq(n\\,380)+eq(n\\,384)+eq(n\\,388)+eq(n\\,392)+eq(n\\,396)+eq(n\\,440)+eq(n\\,444)+eq(n\\,448)+eq(n\\,452)+eq(n\\,456)+eq(n\\,460)+eq(n\\,464)+eq(n\\,468)+eq(n\\,472)+eq(n\\,476)+eq(n\\,480)+eq(n\\,484)+eq(n\\,488)+eq(n\\,492)+eq(n\\,496)+eq(n\\,500)+eq(n\\,504)+eq(n\\,508)+eq(n\\,512)+eq(n\\,516)+eq(n\\,520)+eq(n\\,524)+eq(n\\,528)+eq(n\\,532)+eq(n\\,536)+eq(n\\,540)+eq(n\\,544)+eq(n\\,548)+eq(n\\,552)+eq(n\\,556)+eq(n\\,584)+eq(n\\,588)+eq(n\\,592)+eq(n\\,596)+eq(n\\,600)+eq(n\\,604)+eq(n\\,608)+eq(n\\,612)+eq(n\\,616)+eq(n\\,620)+eq(n\\,624)+eq(n\\,628)+eq(n\\,632)+eq(n\\,636)+eq(n\\,640)+eq(n\\,644)+eq(n\\,648)+eq(n\\,652)+eq(n\\,656)+eq(n\\,660)+eq(n\\,664)+eq(n\\,668)+eq(n\\,672)+eq(n\\,676)+eq(n\\,680)+eq(n\\,684)+eq(n\\,688)+eq(n\\,692)+eq(n\\,696)+eq(n\\,712)+eq(n\\,716)+eq(n\\,720)+eq(n\\,724)+eq(n\\,728)+eq(n\\,732)+eq(n\\,736)+eq(n\\,740)+eq(n\\,744)+eq(n\\,780)+eq(n\\,784)+eq(n\\,788)+eq(n\\,792)+eq(n\\,796)+eq(n\\,800)+eq(n\\,804)+eq(n\\,808)+eq(n\\,812)+eq(n\\,816)+eq(n\\,820)+eq(n\\,824)+eq(n\\,888)+eq(n\\,892)+eq(n\\,896)+eq(n\\,900)+eq(n\\,904)+eq(n\\,908)+eq(n\\,912)+eq(n\\,916)+eq(n\\,920)+eq(n\\,924)+eq(n\\,928)+eq(n\\,932)+eq(n\\,936)+eq(n\\,940)+eq(n\\,944)+eq(n\\,948)+eq(n\\,952)+eq(n\\,956)+eq(n\\,960)+eq(n\\,964)+eq(n\\,968)+eq(n\\,972)+eq(n\\,1016)+eq(n\\,1020)+eq(n\\,1024)+eq(n\\,1028)+eq(n\\,1032)+eq(n\\,1036)+eq(n\\,1040)+eq(n\\,1044)+eq(n\\,1048)+eq(n\\,1052)+eq(n\\,1056)+eq(n\\,1060)+eq(n\\,1064)+eq(n\\,1068)+eq(n\\,1072)+eq(n\\,1076)+eq(n\\,1080)+eq(n\\,1084)+eq(n\\,1088)+eq(n\\,1092)+eq(n\\,1096)+eq(n\\,1100)', '-fps_mode', 'passthrough', '-f', 'rawvideo', '-pix_fmt', 'gray', '-']' returned non-zero exit status 244.

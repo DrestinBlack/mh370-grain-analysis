@@ -1,0 +1,1 @@
+verify.sh run: started 02:53:24, log last written 02:58:39 (America/Detroit, 29 Nov 2026): about 5 min 15 s on a 2-CPU machine

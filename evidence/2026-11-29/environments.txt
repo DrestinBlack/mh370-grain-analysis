@@ -1,0 +1,25 @@
+== main environment (ChatGPT reruns, first Claude reruns)
+Python 3.13.18
+numpy==2.5.3
+opencv-contrib-python==5.0.0.93
+opencv-python==5.0.0.93
+opencv-python-headless==5.0.0.93
+pandas==3.0.5
+ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+Linux 6.18.44-fc-v880 x86_64
+
+== clean install from requirements.txt (verify.sh run)
+Python 3.13.18
+numpy==2.5.3
+opencv-python-headless==5.0.0.93
+pandas==3.0.5
+python-dateutil==4.0.0
+tzdata==2026.6
+
+== alternate-library env (ChatGPT's recorded versions; left-eye test)
+Python 3.13.18
+numpy==2.3.5
+opencv-python-headless==5.1.0.95
+pandas==3.1.1
+python-dateutil==4.0.0
+tzdata==2026.6

@@ -1,0 +1,33 @@
+decoded 1489 frames
+
+Lag correlation of whole residual frames (no strip rearrangement), mean over 36 frames:
+  lag   1: 0.028
+  lag   2: -0.657
+  lag   8: -0.019
+  lag  16: 0.003
+  lag  31: -0.016
+  lag  32: -0.058
+  lag  33: 0.024
+  lag  64: -0.006
+  lag  96: -0.023
+  lag 128: 0.000
+
+All 44 strips compete for each match.
+
+Strip matching, frame f+32 strip n vs frame f strip m (best m - n), and XOR prediction d = ((f+36)>>5)^((f+68)>>5):
+  f=  40 d= 1  m-n: +0 -1 +1 -1 +1 -1 -1 +28 -6 +1 +1 -1 -1 -1 +1 -1 +1 -1 -2 -1   median best NCC 0.36
+  f= 155 d= 3  m-n: +6 +6 +5 +6 +5 +4 +4 -6 +5 +4 +5 +4 -6 +5 +4 +4 -6 -6 -6 +6   median best NCC 0.39
+  f= 270 d= 3  m-n: +3 +1 -1 -3 +3 +1 -1 -3 +3 +1 -1 -3 +3 +1 -1 +17 +3 +3 -1 -3   median best NCC 0.28
+  f= 385 d= 3  m-n: +3 +1 -1 -3 +3 +1 +15 +15 +15 +14 +12 -3 +3 +1 -1 -3 +3 +1 -1 -3   median best NCC 0.53
+  f= 500 d= 1  m-n: +1 -1 +1 -1 +1 -1 +1 -1 +1 -1 +1 -1 -2 +12 +12 +17 +20 +18 -17 -1   median best NCC 0.32
+  f= 615 d= 1  m-n: +1 -1 +1 -1 -3 -5 +1 -1 -1 +17 -1 -2 +24 -5 +0 +24 -6 +0 +23 -5   median best NCC 0.29
+  f= 730 d=15  m-n: +43 +25 +1 +13 +22 +13 +13 +1 -1 -3 +29 -3 -9 -11 -13 -15 +15 +13 +11 +0   median best NCC 0.32
+  f= 845 d= 7  m-n: +7 +5 +3 +1 -1 -3 +23 +36 +23 +18 +17 +22 +13 +19 -12 -7 +17 +5 +10 +1   median best NCC 0.26
+  f= 960 d=63  m-n: +31 +29 +27 +25 +23 +21 +19 +17 +15 +13 +11 +9 +7 +5 +3 +1 -1 -3 -5 -7   median best NCC 0.59
+  f=1075 d= 1  m-n: +1 -1 +1 -1 +21 +24 -1 +30 +33 +8 +9 +25 +28 +1 -1 +25 +26 +26 +24 -1   median best NCC 0.26
+  f=1190 d= 1  m-n: +1 -1 +4 -1 +8 -1 -3 +31 +33 -1 +1 +19 +1 +22 +25 -1 +1 +18 +19 +12   median best NCC 0.19
+  f=1305 d= 3  m-n: +3 +1 -1 -3 +3 +1 -1 -3 +3 +1 -1 -3 +3 +1 -1 -3 +3 +1 -1 -3   median best NCC 0.59
+  f=1420 d= 3  m-n: +3 +1 -1 -3 +3 +1 -1 -3 +3 +1 -1 -3 +3 +1 -1 -3 +3 +1 -1 -3   median best NCC 0.62
+
+Strips whose best match is the XOR-predicted partner: 1677 of 2684 (62.5%); chance with 44 candidates: 2.3%
+by d: {1: '860/1320', 3: '470/660', 7: '169/352', 15: '93/220', 31: '21/44', 63: '64/88'}
