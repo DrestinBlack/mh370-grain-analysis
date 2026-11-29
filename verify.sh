@@ -1,15 +1,29 @@
 #!/usr/bin/env bash
 # Rerun Claude's tests and compare with the recorded output, byte for byte.
-# Usage: bash verify.sh /path/to/MH370-Noise-Generator   (a clone of github.com/MickWest/MH370-Noise-Generator)
+# Usage: bash verify.sh [optional path to a pinned upstream checkout]
 set -u
-SRC=$(cd -- "${1:?Pass the path to your clone of MickWest/MH370-Noise-Generator}" && pwd -P) || exit 1
+# Resolve an optional external path before switching to the repository directory.
+if [ "$#" -gt 0 ]; then
+    SRC=$(cd -- "$1" && pwd -P) || exit 1
+fi
 cd -- "$(dirname "$0")" || exit 1
 ROOT=$(pwd -P)
-EXPECTED=83f8b3daf64a80950811261976aab7ba1c57de0d
-ACTUAL=$(git -C "$SRC" rev-parse HEAD) || exit 1
-[ "$ACTUAL" = "$EXPECTED" ] || { echo "Wrong upstream commit: expected $EXPECTED, got $ACTUAL"; exit 1; }
+if [ "$#" -gt 0 ]; then
+    EXPECTED=83f8b3daf64a80950811261976aab7ba1c57de0d
+    ACTUAL=$(git -C "$SRC" rev-parse HEAD) || exit 1
+    [ "$ACTUAL" = "$EXPECTED" ] || { echo "Wrong upstream commit: expected $EXPECTED, got $ACTUAL"; exit 1; }
+else
+    SRC="$ROOT"
+fi
 V="$SRC/videos"; T="$SRC/data/satellite_airliner_track.csv"
-OUT=$(mktemp -d) || exit 1; fail=0
+if [ -n "${VERIFY_OUT_DIR:-}" ]; then
+    mkdir -p -- "$VERIFY_OUT_DIR" || exit 1
+    OUT=$(cd -- "$VERIFY_OUT_DIR" && pwd -P) || exit 1
+else
+    OUT=$(mktemp -d) || exit 1
+fi
+fail=0
+echo "Verification outputs: $OUT"
 
 echo "Checking the videos are the archived copies..."
 (cd "$SRC" && sed 's#MH370-Noise-Generator-main/##' "$ROOT/chatgpt/round1_blind/work/sha256.txt" | sha256sum -c -) || { echo "Video checksum mismatch: stop."; exit 1; }

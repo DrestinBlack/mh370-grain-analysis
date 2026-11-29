@@ -89,16 +89,18 @@ Claude reproduced West's drone-search NCC 0.123 versus runner-up 0.031 at frame 
 
 ## Reproduce
 
-The videos are not included. Clone West's repository and check out the recorded revision:
+The videos are the archived 2016 YouTube re-encodes, copied byte-for-byte from [Mick West's repository at commit 83f8b3d](https://github.com/MickWest/MH370-Noise-Generator/tree/83f8b3daf64a80950811261976aab7ba1c57de0d); the [video SHA-256 checksums](chatgpt/round1_blind/work/sha256.txt) and the aircraft-track checksum in [verify.sh](verify.sh) are retained. The aircraft track CSV is credited to Mick West.
+
+**Run locally** from this repository's checkout, with Python 3.13, FFmpeg 6.1.1 and Linux-style sha256sum available:
 
 ```sh
-git clone https://github.com/MickWest/MH370-Noise-Generator.git
-git -C MH370-Noise-Generator checkout 83f8b3daf64a80950811261976aab7ba1c57de0d
 python3 -m pip install -r requirements.txt
-bash verify.sh ./MH370-Noise-Generator
+bash verify.sh
 ```
 
-Run these commands from the checkout of this repository, with Linux-style sha256sum, Git and FFmpeg available. The verifier checks the three video hashes and track hash and requires the recorded upstream commit; it compares stdout byte-for-byte for four Claude scripts (drone v2, hold-edge scan, satellite v2/v3). It does not run West's generator tests or ChatGPT's analysis. On Nov 29, 2026 the original verifier passed all four comparisons in a clean environment with FFmpeg 6.1.1, in about 5 min 15 s on a 2-CPU machine ([PASS log](evidence/2026-11-29/verify_PASS_log.txt), [environment](evidence/2026-11-29/environments.txt), [timing](evidence/2026-11-29/verify_log_timestamps.txt)). The revised wrapper adds input validation and fixes relative paths. Claude ran the revised wrapper on Nov 29, 2026, with all four comparisons passing. Other FFmpeg/library versions may differ.
+**Run on GitHub (nothing to install):** Fork this repository > Actions > enable workflows if prompted > verify > Run workflow. The workflow also runs on pushes. The run summary shows PASS/FAIL for the input checks and four comparisons; stdout, stderr and the verification log are available as run artifacts. The runner is pinned to Ubuntu 24.04 and checks FFmpeg 6.1.1 before running.
+
+The verifier checks all three video hashes and the track hash, then compares stdout byte-for-byte for four Claude scripts (drone v2, hold-edge scan, satellite v2/v3). An optional external checkout at the recorded upstream commit is still supported: `bash verify.sh /path/to/MH370-Noise-Generator`. It does not run West's generator tests or ChatGPT's analysis. On Nov 29, 2026 the original verifier passed all four comparisons in a clean environment with FFmpeg 6.1.1, in about 5 min 15 s on a 2-CPU machine ([PASS log](evidence/2026-11-29/verify_PASS_log.txt), [environment](evidence/2026-11-29/environments.txt), [timing](evidence/2026-11-29/verify_log_timestamps.txt)). Claude also ran the revised wrapper on Nov 29, 2026, with all four comparisons passing. Other FFmpeg/library versions may differ.
 
 ChatGPT's code has separate [round 1](chatgpt/round1_blind/independent/README.md) and [round 2](chatgpt/round2_audit/audit/README.md) instructions. Make a separate working directory; copy the contents of round1_blind and round2_audit into that directory (the second report.md can be omitted to avoid overwriting the first). Recreate the caches from round 1 before running round 2. Do not modify the archived originals.
 
@@ -120,4 +122,4 @@ Alex Boge, research direction and publication; Mick West, original finding, arch
 
 ## License
 
-[MIT](LICENSE) for the code, documents and data made for this repository. Video frames appearing in images are not covered.
+[MIT](LICENSE) for the code, documents and data made for this repository. The archived videos and video frames appearing in images are not covered by this repository's MIT license; the upstream aircraft track is credited to Mick West.

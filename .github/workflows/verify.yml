@@ -1,0 +1,63 @@
+name: verify
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          mkdir -p verification-output
+          ffmpeg -version | tee verification-output/ffmpeg-version.txt
+          grep -Eq '^ffmpeg version 6\.1\.1([-[:space:]]|$)' verification-output/ffmpeg-version.txt
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13.18"
+          cache: pip
+      - name: Install Python packages
+        run: |
+          python -m pip install -r requirements.txt
+          python --version | tee verification-output/python-version.txt
+          python -m pip freeze > verification-output/pip-freeze.txt
+      - name: Verify archived inputs and recorded outputs
+        shell: bash
+        run: |
+          set -o pipefail
+          VERIFY_OUT_DIR="$PWD/verification-output" bash verify.sh 2>&1 | tee verification-output/verify.log
+      - name: PASS/FAIL summary
+        if: always()
+        shell: bash
+        run: |
+          log=verification-output/verify.log
+          {
+            echo '## Verification results'
+            echo '| Check | Result |'
+            echo '| --- | --- |'
+            for file in videos/drone.mp4 videos/satellite.mp4 videos/satellite_2d.mp4 data/satellite_airliner_track.csv; do
+              if grep -Fxq "$file: OK" "$log" 2>/dev/null; then status=PASS; else status='FAIL (or not run)'; fi
+              printf '| SHA-256: %s | %s |\n' "$file" "$status"
+            done
+            for name in strip_swap_v2 hold_edges sat_layer_v2 sat_layer_v3; do
+              if grep -Fxq "  PASS: identical to claude/results/$name.txt" "$log" 2>/dev/null; then status=PASS; else status='FAIL (or not run)'; fi
+              printf '| %s (byte-for-byte stdout) | %s |\n' "$name" "$status"
+            done
+            if grep -Fxq 'ALL PASS' "$log" 2>/dev/null; then status=PASS; else status=FAIL; fi
+            printf '| **Overall** | **%s** |\n' "$status"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: verification-outputs
+          path: verification-output/
+          if-no-files-found: warn

@@ -1,5 +1,12 @@
 # Changes and errata
 
+## 2026-11-29: self-contained inputs and one-click verification
+
+- Archive the three videos and Mick West's aircraft-track CSV byte-for-byte from upstream commit `83f8b3daf64a80950811261976aab7ba1c57de0d`, with all four SHA-256 checksums verified.
+- Default `verify.sh` to the local archived inputs, retain optional pinned upstream checkout and all checksum and byte-for-byte output comparisons, and allow an explicit output directory for CI artifacts.
+- Add GitHub Actions `verify` on pushes and manual dispatch, pinned to Ubuntu 24.04 with FFmpeg 6.1.1 checked, PASS/FAIL summary, and run artifacts.
+- Update README reproduction instructions and source credits. No analysis code, measured results or recorded outputs changed.
+
 ## 2026-11-29: pre-publication review by ChatGPT and Claude
 
 - Credit Alex Boge; distinguish his GitHub username from his name.
