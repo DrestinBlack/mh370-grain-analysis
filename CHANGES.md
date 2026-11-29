@@ -9,4 +9,4 @@
 - Add selected rerun evidence and refine the library-environment explanation.
 - Redact only absolute workspace and runtime prefixes from chatgpt/round2_audit/audit/claude_satellite.txt; original unredacted log remains in the private round 2 archive. No traceback line numbers, measurements or error status changed.
 - Original report bodies and analysis scripts remain unchanged. Historical download prompts are explained in the README.
-- Before publication, copy the reviewed snapshot to a new private repository with a single clean initial commit. The old repository's Git history contains private metadata; do not make it public.
+- Preserve the original research records in the private archive and keep unnecessary private metadata out of the publication snapshot.

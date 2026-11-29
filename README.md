@@ -1,8 +1,10 @@
-# MH370 grain replication
+# MH370 Video Grain Analysis and Independent Verification
 
-Independent implementations of specified grain-pattern tests on the archived 2014 MH370 "orb" videos.
+Independent analysis of grain patterns in the archived 2014 MH370 "orb" videos, including replication and extension of Mick West's findings, original measurement code, raw data, experimental controls and cross-audited results.
 
-[Mick West](https://github.com/MickWest/MH370-Noise-Generator) reported that the grain is the output of the Add Grain / Grain Surgery noise generator. Alex Boge organized checks by two AI assistants, Claude and ChatGPT. Their own measurement code tests the predicted patterns without running West's generator. Claude separately reproduced some of West's generator-based tests.
+[Mick West](https://github.com/MickWest/MH370-Noise-Generator) reported that the grain is the output of the Add Grain / Grain Surgery noise generator. Alex Boge directed an investigation by Claude and ChatGPT using their own measurement code to test specified predictions without running West's generator. The investigation also contributed independent aircraft tracking, additional background-motion and strip-matching controls, and a hold-timing correction that West independently confirmed and adopted. Claude separately reproduced some of West's generator-based tests.
+
+The repository documents both the replication and the additional analysis, including its limitations and results that did not match the predictions.
 
 ## Who did this
 
@@ -96,7 +98,7 @@ python3 -m pip install -r requirements.txt
 bash verify.sh ./MH370-Noise-Generator
 ```
 
-Run these commands from the replication checkout, with Linux-style sha256sum, Git and FFmpeg available. The verifier checks the three video hashes and track hash and requires the recorded upstream commit; it compares stdout byte-for-byte for four Claude scripts (drone v2, hold-edge scan, satellite v2/v3). It does not run West's generator tests or ChatGPT's analysis. On Nov 29, 2026 the original verifier passed all four comparisons in a clean environment with FFmpeg 6.1.1, in about 5 min 15 s on a 2-CPU machine ([PASS log](evidence/2026-11-29/verify_PASS_log.txt), [environment](evidence/2026-11-29/environments.txt), [timing](evidence/2026-11-29/verify_log_timestamps.txt)). The revised wrapper adds input validation and fixes relative paths; it has not been executed as part of this review. Other FFmpeg/library versions may differ.
+Run these commands from the checkout of this repository, with Linux-style sha256sum, Git and FFmpeg available. The verifier checks the three video hashes and track hash and requires the recorded upstream commit; it compares stdout byte-for-byte for four Claude scripts (drone v2, hold-edge scan, satellite v2/v3). It does not run West's generator tests or ChatGPT's analysis. On Nov 29, 2026 the original verifier passed all four comparisons in a clean environment with FFmpeg 6.1.1, in about 5 min 15 s on a 2-CPU machine ([PASS log](evidence/2026-11-29/verify_PASS_log.txt), [environment](evidence/2026-11-29/environments.txt), [timing](evidence/2026-11-29/verify_log_timestamps.txt)). The revised wrapper adds input validation and fixes relative paths; it has not been executed as part of this review. Other FFmpeg/library versions may differ.
 
 ChatGPT's code has separate [round 1](chatgpt/round1_blind/independent/README.md) and [round 2](chatgpt/round2_audit/audit/README.md) instructions. Make a separate working directory; copy the contents of round1_blind and round2_audit into that directory (the second report.md can be omitted to avoid overwriting the first). Recreate the caches from round 1 before running round 2. Do not modify the archived originals.
 
