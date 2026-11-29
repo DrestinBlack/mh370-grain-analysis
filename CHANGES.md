@@ -1,5 +1,7 @@
 # Changes and errata
 
+- 2026-11-29: Disable Git line-ending conversion for all files via `.gitattributes` (`* -text`) to preserve byte-for-byte verification across checkouts, including Windows; no renormalization or research changes.
+
 ## 2026-11-29: self-contained inputs and one-click verification
 
 - Archive the three videos and Mick West's aircraft-track CSV byte-for-byte from upstream commit `83f8b3daf64a80950811261976aab7ba1c57de0d`, with all four SHA-256 checksums verified.
